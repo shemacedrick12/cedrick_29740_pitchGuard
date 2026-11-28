@@ -1,149 +1,135 @@
-# Data dictionary: PitchGuard logical design
+# Data dictionary: PitchGuard (physical design, Oracle 21c)
 
-Project: PitchGuard (SHEMA Mfizi Cedrick, ID 29740). This is the logical design in Third Normal Form (see `normalization.md`). The picture is `erd.png`. Oracle data types and sizes are left out on purpose; they are added in Phase IV.
+Project: PitchGuard, by SHEMA Mfizi Cedrick (ID 29740), Group C, INSY 8311 (AUCA).
+This is the Phase II logical design (Third Normal Form, see `normalization.md`) turned into real Oracle tables in Phase IV. The picture is `erd.png` (source `erd.dot`). The scripts are in `database/ddl/`.
 
-Column keys: PK primary key, FK foreign key, UK unique. "Required" means the column must always have a value (no blanks).
+Keys: PK primary key, FK foreign key, UQ unique, CK check rule, NN not null (every NOT NULL has its own name, `nn_<table>_<column>`). Names follow one pattern: `pk_`, `fk_`, `uq_`, `ck_`, `idx_`, `vw_`. All tables sit in tablespace PITCHGUARD_DATA and all indexes in PITCHGUARD_IDX.
 
-Note on the Phase I diagram: it names a table INJURY. In this design INJURY became three tables (INJURY_REPORT, INJURY_LOCATION and BODY_LOCATION), because one injury report can list several body locations.
+## 1. Tables
 
-## 1. Tables at a glance
-
-| Table | Purpose | Source |
+| Table | Purpose | Rows loaded |
 |---|---|---|
-| TEAM | The two teams in the dataset | prefix of the player code |
-| PLAYER | One anonymised player | 50 player codes |
-| SESSION_LOAD | One training session of one player | session.json, 16,265 sessions |
-| WELLNESS_REPORT | One player's daily wellness answers | 7 wellness grids, 17,008 player-days |
-| INJURY_REPORT | One player's injury report on one day | injury.csv, 156 distinct reports |
-| BODY_LOCATION | List of allowed body locations | 11 locations in injury.csv |
-| INJURY_LOCATION | Which body locations a report lists, and how severe | injury.csv, 299 location records |
-| RISK_ALERT | A warning raised for a player | created by PL/SQL |
-| AUDIT_LOG | Record of every action and every refused action | written by triggers |
+| TEAM | The two anonymous teams | 2 |
+| PLAYER | One anonymised player | 50 |
+| BODY_LOCATION | Allowed body locations for injuries | 11 |
+| SESSION_LOAD | One training session of one player | 16,265 |
+| WELLNESS_REPORT | One player's wellness answers for one day | 17,008 |
+| INJURY_REPORT | One injury report of one player on one day | 156 |
+| INJURY_LOCATION | Which body locations a report lists, and the severity | 299 |
+| RISK_ALERT | A warning raised for a player (filled by Phase V procedures) | 0 |
+| AUDIT_LOG | Record of every action and every refused action (filled by Phase VI triggers) | 0 |
 
 ## 2. Columns
 
 ### TEAM
-
-| Column | Key | Required | Unique | Meaning |
+| Column | Type | Key | Rule | Why |
 |---|---|---|---|---|
-| team_id | PK | Yes | Yes | Identifier of the team |
-| team_name | | Yes | Yes | Anonymous team label from the dataset: TeamA or TeamB |
+| team_id | NUMBER(10) | PK | identity | Surrogate key, never changes |
+| team_name | VARCHAR2(30) | UQ | NN | The dataset labels teams TeamA and TeamB |
 
 ### PLAYER
-
-| Column | Key | Required | Unique | Meaning |
+| Column | Type | Key | Rule | Why |
 |---|---|---|---|---|
-| player_id | PK | Yes | Yes | Identifier of the player |
-| player_code | | Yes | Yes | Anonymised code from the dataset (team label plus a random identifier). No real name is stored |
-| team_id | FK | Yes | No | The team the player belongs to |
-
-### SESSION_LOAD
-
-| Column | Key | Required | Unique | Meaning |
-|---|---|---|---|---|
-| load_id | PK | Yes | Yes | Identifier of the session record (needed because a player can have two identical sessions on one day) |
-| player_id | FK | Yes | No | The player who trained |
-| session_date | | Yes | No | Day of the training session |
-| rpe | | Yes | No | Rating of perceived exertion, whole number from 0 to 10 |
-| duration_min | | Yes | No | Length of the session in minutes (0 to 190 in the data) |
-| srpe | calculated | n/a | n/a | Session load, rpe x duration_min. Calculated by the database, not typed in (removed from stored columns to keep 3NF) |
-
-### WELLNESS_REPORT
-
-| Column | Key | Required | Unique | Meaning |
-|---|---|---|---|---|
-| wellness_id | PK | Yes | Yes | Identifier of the report |
-| player_id | FK | Yes | with report_date | The player who answered |
-| report_date | | Yes | with player_id | Day of the report. One report per player per day: (player_id, report_date) is unique |
-| fatigue | | No | No | Fatigue rating, 1 to 5 |
-| mood | | No | No | Mood rating, 1 to 5 |
-| readiness | | No | No | Readiness to train rating, 1 to 10 |
-| sleep_duration_h | | No | No | Hours slept, 1 to 12, may have decimals |
-| sleep_quality | | No | No | Sleep quality rating, 1 to 5 |
-| soreness | | No | No | Muscle soreness rating, 1 to 5 |
-| stress | | No | No | Stress rating, 1 to 5 |
-
-The seven answers are not required because 77 of the 17,008 reports skip some questions.
-
-### INJURY_REPORT
-
-| Column | Key | Required | Unique | Meaning |
-|---|---|---|---|---|
-| injury_id | PK | Yes | Yes | Identifier of the injury report |
-| player_id | FK | Yes | with report_date | The player who reported pain or injury |
-| report_date | | Yes | with player_id | Day of the report. One injury report per player per day |
+| player_id | NUMBER(10) | PK | identity | Surrogate key |
+| player_code | VARCHAR2(60) | UQ | NN | Anonymised code from the dataset (about 42 characters); 60 leaves room. No real name stored |
+| team_id | NUMBER(10) | FK | NN | Every player belongs to one team |
 
 ### BODY_LOCATION
-
-| Column | Key | Required | Unique | Meaning |
+| Column | Type | Key | Rule | Why |
 |---|---|---|---|---|
-| location_id | PK | Yes | Yes | Identifier of the body location |
-| location_code | | Yes | Yes | Label from the dataset, for example right_knee. The 11 values are: groin_hip, head_neck, left_foot, left_knee, left_leg, left_thigh, right_foot, right_knee, right_leg, right_thigh, stomach_back |
+| location_id | NUMBER(10) | PK | identity | Surrogate key |
+| location_code | VARCHAR2(30) | UQ | NN | Name of the body part, lower case |
 
-### INJURY_LOCATION (junction table)
-
-| Column | Key | Required | Unique | Meaning |
+### SESSION_LOAD
+| Column | Type | Key | Rule | Why |
 |---|---|---|---|---|
-| injury_id | PK, FK | Yes | with location_id | The injury report |
-| location_id | PK, FK | Yes | with injury_id | The body location in that report |
-| severity | | Yes | No | How serious: minor or major |
+| load_id | NUMBER(10) | PK | identity | A player can have identical sessions on one day, so no natural key |
+| player_id | NUMBER(10) | FK | NN | Who trained |
+| session_date | DATE | | NN, CK >= 2020-01-01 | Day of the session; no date before the study period |
+| rpe | NUMBER(2) | | NN, CK 0 to 10 | Rating of perceived exertion; the scale ends at 10 |
+| duration_min | NUMBER(3) | | NN, CK 0 to 300 | Minutes; the data has at most 190, 300 leaves a safe margin |
+| srpe | NUMBER(5) | | VIRTUAL rpe x duration_min | Session load. Calculated by Oracle, so it can never disagree with its inputs (3NF) |
 
-The primary key is the pair (injury_id, location_id): a location appears once per report.
+### WELLNESS_REPORT
+| Column | Type | Key | Rule | Why |
+|---|---|---|---|---|
+| wellness_id | NUMBER(10) | PK | identity | Surrogate key |
+| player_id | NUMBER(10) | FK, UQ with report_date | NN | One report per player per day |
+| report_date | DATE | UQ with player_id | NN, CK >= 2020-01-01 | Day of the report |
+| fatigue, mood | NUMBER(1) | | CK 1 to 5 | 5-point scales. NULL allowed: 77 reports have a missing answer in the source and are kept, not invented |
+| readiness | NUMBER(2) | | CK 1 to 10 | 10-point scale |
+| sleep_duration_h | NUMBER(4,2) | | CK 1 to 12 | Hours slept; 2 decimals (5 values were averages with 15 decimals and were rounded) |
+| sleep_quality, soreness, stress | NUMBER(1) | | CK 1 to 5 | 5-point scales |
+
+### INJURY_REPORT
+| Column | Type | Key | Rule | Why |
+|---|---|---|---|---|
+| injury_id | NUMBER(10) | PK | identity | Surrogate key |
+| player_id | NUMBER(10) | FK, UQ with report_date | NN | Injured player |
+| report_date | DATE | UQ with player_id | NN, CK >= 2020-01-01 | One report per player per day |
+
+### INJURY_LOCATION
+| Column | Type | Key | Rule | Why |
+|---|---|---|---|---|
+| injury_id | NUMBER(10) | PK part, FK | NN | The report |
+| location_id | NUMBER(10) | PK part, FK | NN | The body part (the pair is the key: a body part is listed once per report) |
+| severity | VARCHAR2(5) | | NN, CK minor or major | Only two values exist in the data; 5 characters fit both |
 
 ### RISK_ALERT
-
-| Column | Key | Required | Unique | Meaning |
+| Column | Type | Key | Rule | Why |
 |---|---|---|---|---|
-| alert_id | PK | Yes | Yes | Identifier of the alert |
-| player_id | FK | Yes | No | The player the alert is about |
-| alert_date | | Yes | No | Day the alert was raised |
-| alert_type | | Yes | No | Why: HIGH_LOAD (load ratio too high) or BLOCKED_ENTRY (a load entry for an injured player was refused) |
-| risk_status | | Yes | No | RED or AMBER, as decided when the alert was raised (kept as a record, because the limits may change later) |
-| load_ratio | | No | No | Acute:chronic load ratio that caused the alert. Empty for BLOCKED_ENTRY |
-| alert_status | | Yes | No | OPEN when raised, ACKNOWLEDGED after the coach decides, ARCHIVED at season end |
-| coach_decision | | No | No | The coach's decision: REST, REDUCE_LOAD or MONITOR. Empty until the coach decides |
-| decided_at | | No | No | Date and time of the coach's decision. Empty until the coach decides |
+| alert_id | NUMBER(10) | PK | identity | Surrogate key |
+| player_id | NUMBER(10) | FK | NN | Player the alert is about |
+| alert_date | DATE | | NN, default SYSDATE | When raised |
+| alert_type | VARCHAR2(15) | | NN, CK HIGH_LOAD or BLOCKED_ENTRY | The two alert kinds of the system |
+| risk_status | VARCHAR2(6) | | NN, CK RED or AMBER | Traffic-light level |
+| load_ratio | NUMBER(5,2) | | CK >= 0; required for HIGH_LOAD | Ratio that caused the alert |
+| alert_status | VARCHAR2(12) | | NN, default OPEN, CK OPEN / ACKNOWLEDGED / ARCHIVED | Life cycle of the alert |
+| coach_decision | VARCHAR2(12) | | CK REST / REDUCE_LOAD / MONITOR | Decision of the coach |
+| decided_at | TIMESTAMP | | CK: set together with coach_decision | A decision always has a time |
 
 ### AUDIT_LOG
-
-| Column | Key | Required | Unique | Meaning |
+| Column | Type | Key | Rule | Why |
 |---|---|---|---|---|
-| audit_id | PK | Yes | Yes | Identifier of the log entry |
-| player_id | FK | No | No | The player concerned, when there is one |
-| action_time | | Yes | No | Date and time of the attempt |
-| db_user | | Yes | No | Database user who tried the action |
-| action | | Yes | No | What was tried: INSERT, UPDATE or DELETE |
-| table_name | | Yes | No | Table the action was tried on |
-| outcome | | Yes | No | ALLOWED or DENIED |
-| details | | No | No | Short text, for example why an entry was refused |
+| audit_id | NUMBER(10) | PK | identity | Surrogate key |
+| player_id | NUMBER(10) | FK | NULL allowed | The log row must survive when a player is deleted |
+| action_time | TIMESTAMP | | NN, default SYSTIMESTAMP | When it happened |
+| db_user | VARCHAR2(30) | | NN, default USER | Who did it |
+| action | VARCHAR2(10) | | NN, CK INSERT / UPDATE / DELETE | Kind of action |
+| table_name | VARCHAR2(30) | | NN | Table touched |
+| outcome | VARCHAR2(7) | | NN, CK ALLOWED or DENIED | Allowed or refused |
+| details | VARCHAR2(200) | | | Free text |
 
-## 3. Relationships
+## 3. Foreign keys and what happens on delete
 
-| Parent (one) | Child (many) | Reading | Optionality |
+Result of `09_cascade_tests.sql` (12 of 12 tests passed).
+
+| Foreign key | Child -> parent | Delete rule | Reason |
 |---|---|---|---|
-| TEAM | PLAYER | One team has zero or many players; each player belongs to exactly one team | team_id required in PLAYER |
-| PLAYER | SESSION_LOAD | One player has zero or many sessions; each session belongs to exactly one player | player_id required |
-| PLAYER | WELLNESS_REPORT | One player has zero or many reports; each report belongs to exactly one player | player_id required |
-| PLAYER | INJURY_REPORT | One player has zero or many injury reports; each report belongs to exactly one player | player_id required |
-| INJURY_REPORT | INJURY_LOCATION | One report lists one or many locations; each row belongs to exactly one report | a report must list at least one location |
-| BODY_LOCATION | INJURY_LOCATION | One location appears in zero or many rows; each row refers to exactly one location | location_id required |
-| PLAYER | RISK_ALERT | One player has zero or many alerts; each alert is about exactly one player | player_id required |
-| PLAYER | AUDIT_LOG | One player appears in zero or many log entries; a log entry refers to zero or one player | player_id optional |
+| fk_player_team | PLAYER -> TEAM | NO ACTION | A team with players must not disappear |
+| fk_session_load_player | SESSION_LOAD -> PLAYER | NO ACTION | Training history is medical-sports evidence; deleting a player must be a deliberate step |
+| fk_wellness_report_player | WELLNESS_REPORT -> PLAYER | NO ACTION | Same reason |
+| fk_injury_report_player | INJURY_REPORT -> PLAYER | NO ACTION | Same reason |
+| fk_injury_location_body_location | INJURY_LOCATION -> BODY_LOCATION | NO ACTION | A body part in use cannot be removed |
+| fk_injury_location_injury_report | INJURY_LOCATION -> INJURY_REPORT | CASCADE | A location line means nothing without its report |
+| fk_risk_alert_player | RISK_ALERT -> PLAYER | CASCADE | Alerts are generated data about a player |
+| fk_audit_log_player | AUDIT_LOG -> PLAYER | SET NULL | The audit trail must be kept even when the player is gone |
 
-Many-to-many relationship: an injury report can list many body locations and a body location can appear in many reports. It is resolved by the junction table INJURY_LOCATION.
+Oracle has no RESTRICT; NO ACTION is its default and refuses the delete with ORA-02292.
 
-## 4. Where the Phase I process uses each table
+## 4. Changing a key value
 
-| Step | Table |
-|---|---|
-| A4 Validate entry | reads PLAYER |
-| A5 Reject entry, log denial | writes AUDIT_LOG (outcome DENIED) |
-| A6 Check recent major injury | reads INJURY_REPORT and INJURY_LOCATION (severity major) |
-| A7 Block entry, raise alert | writes AUDIT_LOG and RISK_ALERT (alert_type BLOCKED_ENTRY) |
-| A8 Save entry | writes SESSION_LOAD, WELLNESS_REPORT, INJURY_REPORT, INJURY_LOCATION and AUDIT_LOG |
-| A9 Calculate load ratio | reads SESSION_LOAD |
-| A10 Create risk alert | writes RISK_ALERT (alert_type HIGH_LOAD) |
-| A11 Refresh dashboard | reads RISK_ALERT, PLAYER, SESSION_LOAD |
-| A12 Review alerts | reads RISK_ALERT, PLAYER |
-| A14 Record decision | updates RISK_ALERT (coach_decision, decided_at, alert_status) |
-| A15 Archive resolved alerts | updates RISK_ALERT (alert_status ARCHIVED) |
+Oracle has no ON UPDATE CASCADE. Changing a parent key that children use fails with ORA-02292 (shown in test 4 of `09_cascade_tests.sql`). The design avoids the problem: every key is a meaningless identity number that is never edited. Anything that can change in real life, such as a team label, is a normal column and not a key. If a key ever had to change, the safe way is to insert the new parent row, move the children to it, and delete the old parent.
+
+## 5. Views
+
+| View | Purpose | Option |
+|---|---|---|
+| vw_session_report | Sessions with team and player | none |
+| vw_weekly_load | Sessions, total load and average RPE per player per week | none (aggregate) |
+| vw_injury_history | Injury history with team, body part and severity | WITH READ ONLY (`ro_vw_injury_history`) |
+| vw_open_alerts | Alerts that are still OPEN | WITH CHECK OPTION (`ck_vw_open_alerts`) |
+
+## 6. Indexes
+
+22 indexes in PITCHGUARD_IDX: 14 are created by the primary and unique keys, 8 are extra (`03_indexes.sql`): foreign key columns that queries join on, the (player, date) pair for session look-ups, the alert status and date pair, and a function-based index on the day of an audit entry.

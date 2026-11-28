@@ -124,3 +124,30 @@ Scripts, run in this order, in `database/setup/`:
 - EM Express shows "UNLIMITED" as the maximum size of every tablespace, including ours; the real limits are in `DBA_DATA_FILES` (screenshot 15).
 
 Evidence is in `screenshots/` (PDB creation, admin connection, roles, tablespaces, archive log before and after, EM Express login and tablespaces page, and the verification queries).
+
+## Phase IV – Table Implementation and Data Loading
+
+Everything here ran on Oracle 21c XE as `cedrick_admin` in the PDB `c_29740_cedrick_pitchguard_db`.
+
+**Design.** The 9 tables of Phase II were given Oracle data types, named constraints and delete rules. See `docs/design/erd.png` (crow's foot, source `erd.dot`) and `docs/design/data_dictionary.md`.
+
+**Build (`database/ddl/`).**
+- `01_create_tables.sql`: 9 tables with identity keys, a virtual `srpe` column and named NOT NULL rules.
+- `02_constraints.sql`: primary, unique, check and foreign keys (CASCADE, SET NULL and NO ACTION).
+- `03_indexes.sql`: 8 extra indexes, each justified in a comment.
+- `04_views.sql`: 4 views (one read-only, one with check option).
+
+**Load (`database/dml/`).**
+- `05_staging_load.sql`: reads the flattened raw files through external tables into text staging tables (16,265 / 17,008 / 306 rows).
+- `06_clean.sql`: cleaning steps, each logged in `staging_clean_log`. Findings: 7 exact duplicate injury rows removed, 5 sleep values rounded to 2 decimals, 77 wellness rows with a missing answer kept as NULL, 76 identical sessions flagged and kept, 0 conversion failures, 0 range violations.
+- `07_load_tables.sql`: parents first, then children. Result: TEAM 2, PLAYER 50, BODY_LOCATION 11, SESSION_LOAD 16,265, WELLNESS_REPORT 17,008, INJURY_REPORT 156, INJURY_LOCATION 299.
+
+**Tests (`database/tests/`).**
+- `08_constraint_tests.sql`: 30 tests, 30 passed (each constraint type rejects bad data and accepts good data).
+- `09_cascade_tests.sql`: 12 tests, 12 passed (NO ACTION, CASCADE, SET NULL, no ON UPDATE CASCADE, read-only view, check option).
+- `10_validation.sql`: staging equals tables, 0 orphans, every constraint enabled and validated, no system-generated constraint names, 0 wrong `srpe`, sample join, subquery and view queries.
+
+**Evidence.** Screenshots of every run are in `screenshots/` with the time of the run.
+
+**Honest notes.** Mistakes found by the tests were in my own scripts (a number format too narrow for 15-decimal sleep values; a test value longer than its column; an auto-named read-only view constraint) and were fixed and re-run.
+

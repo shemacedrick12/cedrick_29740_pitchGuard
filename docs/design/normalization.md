@@ -64,7 +64,7 @@ Dependency removed: **partial dependency** (team depends only on player_code).
 
 ### 3NF
 
-Two changes. First, the long text codes (42 characters) are replaced by short surrogate keys `player_id` and `wellness_id`. Second, PLAYER now holds a team that has its own identity: player_id determines team_id, and team_id determines team_name. That is a **transitive dependency** (player_id, team_id, team_name), so the team moves to TEAM.
+Three changes. First, the long text codes (42 characters) are replaced by short surrogate keys `player_id` and `wellness_id`. Second, PLAYER now holds a team that has its own identity: player_id determines team_id, and team_id determines team_name. That is a **transitive dependency** (player_id, team_id, team_name), so the team moves to TEAM. Third, the prefix `TeamA` or `TeamB` repeats what TEAM now stores, so `player_code` keeps only the random part of the code (shown here as its first 8 characters).
 
 TEAM:
 
@@ -77,9 +77,9 @@ PLAYER:
 
 | player_id | player_code | team_id |
 |---|---|---|
-| 1 | TeamA-d7299614… | 1 |
-| 2 | TeamA-b58af410… | 1 |
-| 3 | TeamA-5cd7a61b… | 1 |
+| 1 | d7299614… | 1 |
+| 2 | b58af410… | 1 |
+| 3 | 5cd7a61b… | 1 |
 
 WELLNESS_REPORT:
 
@@ -276,7 +276,7 @@ Every non-key column depends on the key, the whole key and nothing but the key.
 | Raw file | Raw field | Target table.column | Conversion or reason dropped |
 |---|---|---|---|
 | wellness/*.csv (7 files) | first column (Date, Fatigue Data, Mood Data, ...) | WELLNESS_REPORT.report_date | text dd.mm.yyyy to DATE with TO_DATE(..., 'DD.MM.YYYY') |
-| wellness/*.csv | 50 player column headers | PLAYER.player_code and WELLNESS_REPORT.player_id | headers become rows (unpivot); look up player_id |
+| wellness/*.csv | 50 player column headers | PLAYER.player_code and WELLNESS_REPORT.player_id | headers become rows (unpivot); player_code is the text after the first `-`; look up player_id |
 | wellness/*.csv | team prefix of the header | TEAM.team_name | split at the first `-` |
 | fatigue.csv | cell value | WELLNESS_REPORT.fatigue | decimal text (3.0) to whole number; empty cell means no row |
 | mood.csv | cell value | WELLNESS_REPORT.mood | as above |
@@ -285,7 +285,7 @@ Every non-key column depends on the key, the whole key and nothing but the key.
 | sleep_quality.csv | cell value | WELLNESS_REPORT.sleep_quality | decimal text to whole number |
 | soreness.csv | cell value | WELLNESS_REPORT.soreness | as above |
 | stress.csv | cell value | WELLNESS_REPORT.stress | as above |
-| training-load/session.json | player key | PLAYER.player_code, SESSION_LOAD.player_id | split team prefix; look up player_id |
+| training-load/session.json | player key | PLAYER.player_code, SESSION_LOAD.player_id | player_code is the text after the first `-`; look up player_id |
 | session.json | date | SESSION_LOAD.session_date | text dd.mm.yyyy to DATE |
 | session.json | rpe | SESSION_LOAD.rpe | whole number 0 to 10 |
 | session.json | duration | SESSION_LOAD.duration_min | whole number of minutes |
@@ -315,7 +315,7 @@ A session object from session.json (player 1, 17 March 2020):
 
 `{"srpe": 300, "rpe": 5, "duration": 60, "date": "17.03.2020"}`
 
-- The key `TeamA-d7299614…` becomes PLAYER.player_code (player_id 1) and the prefix `TeamA` becomes TEAM.team_name (team_id 1).
+- The key `TeamA-d7299614…` is split at the first `-`: the random part `d7299614…` becomes PLAYER.player_code (player_id 1) and the prefix `TeamA` becomes TEAM.team_name (team_id 1).
 - `date` becomes SESSION_LOAD.session_date = 2020-03-17.
 - `rpe` becomes SESSION_LOAD.rpe = 5, `duration` becomes SESSION_LOAD.duration_min = 60.
 - `srpe` (300) is not stored; the database calculates 5 x 60 = 300.

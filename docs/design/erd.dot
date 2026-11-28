@@ -1,0 +1,87 @@
+// PitchGuard physical ERD (Phase IV). Student: SHEMA Mfizi Cedrick (ID 29740), Group C.
+// Render:  dot -Tpng -Gdpi=170 erd.dot -o erd.png
+digraph PitchGuard {
+  graph [rankdir=LR, splines=polyline, nodesep=0.45, ranksep=1.3, fontname="Helvetica", labelloc=t, fontsize=20,
+         label="PitchGuard - Physical ERD (Oracle 21c)   |   SHEMA Mfizi Cedrick, ID 29740, Group C\nCrow's foot: | = exactly one, O| = zero or one, crow = many.  Edge text = delete rule of the foreign key"];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, dir=both, color="#444444"];
+
+  TEAM [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="white">
+   <tr><td colspan="3" bgcolor="#1f4e79"><font color="white"><b>TEAM</b></font></td></tr>
+   <tr><td>PK</td><td>team_id</td><td>NUMBER(10) identity</td></tr>
+   <tr><td>UQ</td><td>team_name</td><td>VARCHAR2(30) NN</td></tr></table>>];
+
+  PLAYER [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="white">
+   <tr><td colspan="3" bgcolor="#1f4e79"><font color="white"><b>PLAYER</b></font></td></tr>
+   <tr><td>PK</td><td>player_id</td><td>NUMBER(10) identity</td></tr>
+   <tr><td>UQ</td><td>player_code</td><td>VARCHAR2(60) NN</td></tr>
+   <tr><td>FK</td><td>team_id</td><td>NUMBER(10) NN</td></tr></table>>];
+
+  SESSION_LOAD [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="white">
+   <tr><td colspan="3" bgcolor="#1f4e79"><font color="white"><b>SESSION_LOAD</b></font></td></tr>
+   <tr><td>PK</td><td>load_id</td><td>NUMBER(10) identity</td></tr>
+   <tr><td>FK</td><td>player_id</td><td>NUMBER(10) NN</td></tr>
+   <tr><td>CK</td><td>session_date</td><td>DATE NN, &gt;= 2020-01-01</td></tr>
+   <tr><td>CK</td><td>rpe</td><td>NUMBER(2) NN, 0-10</td></tr>
+   <tr><td>CK</td><td>duration_min</td><td>NUMBER(3) NN, 0-300</td></tr>
+   <tr><td></td><td>srpe</td><td>VIRTUAL rpe*duration_min</td></tr></table>>];
+
+  WELLNESS_REPORT [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="white">
+   <tr><td colspan="3" bgcolor="#1f4e79"><font color="white"><b>WELLNESS_REPORT</b></font></td></tr>
+   <tr><td>PK</td><td>wellness_id</td><td>NUMBER(10) identity</td></tr>
+   <tr><td>FK UQ</td><td>player_id</td><td>NUMBER(10) NN</td></tr>
+   <tr><td>UQ CK</td><td>report_date</td><td>DATE NN</td></tr>
+   <tr><td>CK</td><td>fatigue, mood</td><td>NUMBER(1), 1-5</td></tr>
+   <tr><td>CK</td><td>readiness</td><td>NUMBER(2), 1-10</td></tr>
+   <tr><td>CK</td><td>sleep_duration_h</td><td>NUMBER(4,2), 1-12</td></tr>
+   <tr><td>CK</td><td>sleep_quality, soreness, stress</td><td>NUMBER(1), 1-5</td></tr></table>>];
+
+  INJURY_REPORT [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="white">
+   <tr><td colspan="3" bgcolor="#1f4e79"><font color="white"><b>INJURY_REPORT</b></font></td></tr>
+   <tr><td>PK</td><td>injury_id</td><td>NUMBER(10) identity</td></tr>
+   <tr><td>FK UQ</td><td>player_id</td><td>NUMBER(10) NN</td></tr>
+   <tr><td>UQ CK</td><td>report_date</td><td>DATE NN</td></tr></table>>];
+
+  INJURY_LOCATION [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="white">
+   <tr><td colspan="3" bgcolor="#1f4e79"><font color="white"><b>INJURY_LOCATION</b></font></td></tr>
+   <tr><td>PK FK</td><td>injury_id</td><td>NUMBER(10)</td></tr>
+   <tr><td>PK FK</td><td>location_id</td><td>NUMBER(10)</td></tr>
+   <tr><td>CK</td><td>severity</td><td>VARCHAR2(5) NN: minor, major</td></tr></table>>];
+
+  BODY_LOCATION [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="white">
+   <tr><td colspan="3" bgcolor="#1f4e79"><font color="white"><b>BODY_LOCATION</b></font></td></tr>
+   <tr><td>PK</td><td>location_id</td><td>NUMBER(10) identity</td></tr>
+   <tr><td>UQ</td><td>location_code</td><td>VARCHAR2(30) NN</td></tr></table>>];
+
+  RISK_ALERT [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="white">
+   <tr><td colspan="3" bgcolor="#7f3b08"><font color="white"><b>RISK_ALERT</b></font></td></tr>
+   <tr><td>PK</td><td>alert_id</td><td>NUMBER(10) identity</td></tr>
+   <tr><td>FK</td><td>player_id</td><td>NUMBER(10) NN</td></tr>
+   <tr><td></td><td>alert_date</td><td>DATE NN default SYSDATE</td></tr>
+   <tr><td>CK</td><td>alert_type</td><td>HIGH_LOAD / BLOCKED_ENTRY</td></tr>
+   <tr><td>CK</td><td>risk_status</td><td>RED / AMBER</td></tr>
+   <tr><td>CK</td><td>load_ratio</td><td>NUMBER(5,2) &gt;= 0</td></tr>
+   <tr><td>CK</td><td>alert_status</td><td>OPEN / ACKNOWLEDGED / ARCHIVED</td></tr>
+   <tr><td>CK</td><td>coach_decision</td><td>REST / REDUCE_LOAD / MONITOR</td></tr>
+   <tr><td></td><td>decided_at</td><td>TIMESTAMP</td></tr></table>>];
+
+  AUDIT_LOG [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="white">
+   <tr><td colspan="3" bgcolor="#7f3b08"><font color="white"><b>AUDIT_LOG</b></font></td></tr>
+   <tr><td>PK</td><td>audit_id</td><td>NUMBER(10) identity</td></tr>
+   <tr><td>FK</td><td>player_id</td><td>NUMBER(10) NULL allowed</td></tr>
+   <tr><td></td><td>action_time, db_user</td><td>TIMESTAMP, VARCHAR2(30)</td></tr>
+   <tr><td>CK</td><td>action</td><td>INSERT / UPDATE / DELETE</td></tr>
+   <tr><td></td><td>table_name</td><td>VARCHAR2(30)</td></tr>
+   <tr><td>CK</td><td>outcome</td><td>ALLOWED / DENIED</td></tr>
+   <tr><td></td><td>details</td><td>VARCHAR2(200)</td></tr></table>>];
+
+  // parent -> child.  arrowtail = parent end, arrowhead = child end.
+  TEAM -> PLAYER            [arrowtail=tee, arrowhead=crow, label="NO ACTION"];
+  PLAYER -> SESSION_LOAD    [arrowtail=tee, arrowhead=crow, label="NO ACTION"];
+  PLAYER -> WELLNESS_REPORT [arrowtail=tee, arrowhead=crow, label="NO ACTION"];
+  PLAYER -> INJURY_REPORT   [arrowtail=tee, arrowhead=crow, label="NO ACTION"];
+  PLAYER -> RISK_ALERT      [arrowtail=tee, arrowhead=crowodot, label="CASCADE"];
+  PLAYER -> AUDIT_LOG       [arrowtail=teeodot, arrowhead=crowodot, label="SET NULL", style=dashed];
+  INJURY_REPORT -> INJURY_LOCATION [arrowtail=tee, arrowhead=crow, label="CASCADE"];
+  BODY_LOCATION -> INJURY_LOCATION [arrowtail=tee, arrowhead=crow, label="NO ACTION"];
+}
