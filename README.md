@@ -151,3 +151,14 @@ Everything here ran on Oracle 21c XE as `cedrick_admin` in the PDB `c_29740_cedr
 
 **Honest notes.** Mistakes found by the tests were in my own scripts (a number format too narrow for 15-decimal sleep values; a test value longer than its column; an auto-named read-only view constraint) and were fixed and re-run.
 
+## Phase V – PL/SQL Development
+
+Everything here ran on Oracle 21c XE as `cedrick_admin` in the PDB `c_29740_cedrick_pitchguard_db`. Full design answers, error codes and test results are in `plsql/README.md`.
+
+- **Settings** (`plsql/setup/`): thresholds such as RISK_RED 1.5 and RISK_AMBER 1.3 live in the table `app_config`, not in the code.
+- **Functions** (`plsql/functions/`): `fn_get_config`, `fn_get_player_id`, `fn_acwr`, `fn_risk_status`, `fn_is_valid_session`.
+- **Procedures** (`plsql/procedures/`): `sp_add_session`, `sp_evaluate_player_risk`, `sp_record_coach_decision`, `sp_register_injury` (IN, OUT and IN OUT parameters, savepoints, no COMMIT inside; the caller owns the transaction).
+- **Package** (`plsql/packages/`): `pg_risk_pkg` with an explicit cursor, `BULK COLLECT ... LIMIT` and `FORALL`, and private helpers.
+- **Analytics** (`plsql/analytics/`): 5 window-function queries (RANK, LAG, SUM OVER, AVG OVER, LEAD), each with its business question.
+- **Tests** (`tests/`): compile check (11 objects VALID) and 72 logged tests, 72 passed; the loaded data is unchanged after all tests.
+
