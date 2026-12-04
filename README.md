@@ -162,3 +162,15 @@ Everything here ran on Oracle 21c XE as `cedrick_admin` in the PDB `c_29740_cedr
 - **Analytics** (`plsql/analytics/`): 5 window-function queries (RANK, LAG, SUM OVER, AVG OVER, LEAD), each with its business question.
 - **Tests** (`tests/`): compile check (11 objects VALID) and 72 logged tests, 72 passed; the loaded data is unchanged after all tests.
 
+## Phase VI – Advanced Programming and Auditing
+
+Everything here ran on Oracle 21c XE as `cedrick_admin` in the PDB `c_29740_cedrick_pitchguard_db`. The full report with the answers to the eight questions, screenshots and feedback is `docs/phase6_report.pdf`.
+
+**The rule.** No INSERT, UPDATE or DELETE on weekdays (Monday to Friday) or on public holidays. Holidays are stored in the table `holidays`; `fn_day_status` returns HOLIDAY, WEEKDAY or OPEN. A `TEST_DATE` setting lets the rule be tested on any date.
+
+- **Triggers (`plsql/triggers/`, `plsql/setup/`):** seven simple statement-level triggers and one compound trigger on `session_load`. A denied action stops with ORA-20020 (weekday) or ORA-20021 (holiday) and a clear message.
+- **Audit:** `sp_log_attempt` writes every attempt (user, time, table, operation, ALLOWED or DENIED) in an autonomous transaction, so denied attempts survive the rollback. Queries are in `queries/03_audit_log_queries.sql`.
+- **Security (`plsql/security/`):** roles `pg_coach_role` and `pg_analyst_role`, users `coach_user`, `analyst_user`, `intruder_user`; `sp_search_players` is the only dynamic SQL and is protected against SQL injection (bind variable, white list, DBMS_ASSERT).
+- **Tests (`tests/`):** `20_rule_tests.sql` 28 of 28 passed; `23_sql_injection_tests.sql` 13 of 13 passed; `24_privilege_tests.sql` run by three users.
+- **Trace (`trace/`):** two transactions (50 calls of a procedure against one set-based insert) traced with SQL Trace and formatted with TKPROF; set based used about 39 times fewer calls and about 24 times less time (`trace_comparison.md`).
+

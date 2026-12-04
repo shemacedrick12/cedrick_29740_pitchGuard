@@ -1,0 +1,368 @@
+Trace file C:\APP\SHEMA\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_27616_PG_T2_RUN2.trc
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+Build label:    RDBMS_21.3.0.0.0_WINDOWS.X64_210927
+Windows NT Version V10.0  OS Build 26200
+ORACLE_HOME = C:\app\shema\product\21c\dbhomeXE
+Node name           : SHEMA-PC
+CPU                 : 12 - type 866410 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:3359M/16077M, Ph+PgF:4606M/20173M 
+Instance name: xe
+Redo thread mounted by this instance: 1
+Oracle process number: 84
+Windows thread id: 27616, image: ORACLE.EXE (SHAD)
+
+
+*** 2026-12-04T10:02:02.570646+02:00 (C_29740_CEDRICK_PITCHGUARD_DB(6))
+*** SESSION ID:(7.45669) 2026-12-04T10:02:02.570646+02:00
+*** CLIENT ID:() 2026-12-04T10:02:02.570646+02:00
+*** SERVICE NAME:(c_29740_cedrick_pitchguard_db) 2026-12-04T10:02:02.570646+02:00
+*** MODULE NAME:(SQL Developer) 2026-12-04T10:02:02.570646+02:00
+*** ACTION NAME:() 2026-12-04T10:02:02.570646+02:00
+*** CLIENT DRIVER:(jdbcthin : 23.7.0.25.01) 2026-12-04T10:02:02.570646+02:00
+*** CONTAINER ID:(6) 2026-12-04T10:02:02.570646+02:00
+*** CLIENT IP:(127.0.0.1) 2026-12-04T10:02:02.570646+02:00
+*** CONNECTION ID:(BgbKc34uSF+kxOEIxNSWWw==) 2026-12-04T10:02:02.570646+02:00
+ 
+
+*** TRACE CONTINUED FROM FILE C:\APP\SHEMA\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_27616.trc ***
+
+WAIT #2391346801896: nam='SQL*Net message to client' ela= 6 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=305125600997
+WAIT #2391346801896: nam='SQL*Net message from client' ela= 10529 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=305125619827
+CLOSE #2391346801896:c=38,e=38,dep=0,type=1,tim=305125619994
+=====================
+PARSING IN CURSOR #2391345388192 len=274 dep=0 uid=108 oct=2 lid=108 tim=305125620168 hv=146042694 ad='7fff44782458' sqlid='9ggq04c4b8vu6'
+INSERT INTO session_load (player_id, session_date, rpe, duration_min)
+SELECT p.player_id, DATE '2021-12-31' - d.n, 5, 60
+  FROM (SELECT player_id FROM player ORDER BY player_id FETCH FIRST 5 ROWS ONLY) p
+ CROSS JOIN (SELECT LEVEL - 1 AS n FROM dual CONNECT BY LEVEL <= 10) d
+END OF STMT
+PARSE #2391345388192:c=125,e=125,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=1103371081,tim=305125620167
+=====================
+PARSING IN CURSOR #2391344134744 len=76 dep=1 uid=0 oct=3 lid=0 tim=305125622670 hv=1052578227 ad='7fff42396f80' sqlid='04kug40zbu4dm'
+select policy#, action# from aud_object_opt$ where object# = :1 and type = 2
+END OF STMT
+BINDS #2391344134744:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=c78c7f70  bln=22  avl=03  flg=05
+  value=1823
+EXEC #2391344134744:c=1347,e=1347,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=4006480256,tim=305125622846
+FETCH #2391344134744:c=79,e=79,p=0,cr=8,cu=0,mis=0,r=0,dep=1,og=4,plh=4006480256,tim=305125622945
+STAT #2391344134744 id=1 cnt=0 pid=0 pos=1 obj=550 op='TABLE ACCESS FULL AUD_OBJECT_OPT$ (cr=8 pr=0 pw=0 str=1 time=80 us cost=4 size=114 card=1)'
+CLOSE #2391344134744:c=1,e=1,dep=1,type=3,tim=305125623047
+=====================
+PARSING IN CURSOR #2391346727056 len=332 dep=1 uid=0 oct=3 lid=0 tim=305125623170 hv=2698389488 ad='7fff42e37450' sqlid='acmvv4fhdc9zh'
+select obj#,type#,ctime,mtime,stime, status, dataobj#, flags, oid$, spare1, spare2, spare3, signature, spare7, spare8, spare9, nvl(dflcollid, 16382), creappid, creverid, modappid, modverid, crepatchid, modpatchid from obj$ where owner#=:1 and name=:2 and namespace=:3 and remoteowner is null and linkname is null and subname is null
+END OF STMT
+BINDS #2391346727056:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=176 off=0
+  kxsbbbfp=c78c74f8  bln=22  avl=01  flg=05
+  value=0
+ Bind#1
+  oacdty=01 mxl=128(13) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=01 csi=873 siz=0 off=24
+  kxsbbbfp=c78c7510  bln=128  avl=13  flg=01
+  value="DBMS_STANDARD"
+ Bind#2
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=0 off=152
+  kxsbbbfp=c78c7590  bln=22  avl=02  flg=01
+  value=2
+EXEC #2391346727056:c=284,e=284,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=813480514,tim=305125623436
+FETCH #2391346727056:c=21,e=21,p=0,cr=3,cu=0,mis=0,r=0,dep=1,og=4,plh=813480514,tim=305125623473
+CLOSE #2391346727056:c=1,e=1,dep=1,type=3,tim=305125623496
+BINDS #2391344134744:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=c78c3a08  bln=22  avl=04  flg=05
+  value=76336
+EXEC #2391344134744:c=76,e=76,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=4006480256,tim=305125623697
+FETCH #2391344134744:c=48,e=48,p=0,cr=8,cu=0,mis=0,r=0,dep=1,og=4,plh=4006480256,tim=305125623758
+CLOSE #2391344134744:c=0,e=0,dep=1,type=3,tim=305125623780
+=====================
+PARSING IN CURSOR #2391349665056 len=58 dep=1 uid=108 oct=3 lid=108 tim=305125623855 hv=3466851940 ad='7fff2e1e8c00' sqlid='054x5sb7a7xm4'
+SELECT PARAM_VALUE FROM APP_CONFIG WHERE PARAM_NAME = :B1 
+END OF STMT
+PARSE #2391349665056:c=36,e=35,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=3817877212,tim=305125623854
+BINDS #2391349665056:
+
+ Bind#0
+  oacdty=01 mxl=128(40) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1206001 frm=01 csi=873 siz=128 off=0
+  kxsbbbfp=c78c1700  bln=128  avl=09  flg=05
+  value="TEST_DATE"
+EXEC #2391349665056:c=75,e=75,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=3817877212,tim=305125623988
+FETCH #2391349665056:c=16,e=16,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=1,plh=3817877212,tim=305125624026
+STAT #2391349665056 id=1 cnt=1 pid=0 pos=1 obj=76334 op='TABLE ACCESS BY INDEX ROWID APP_CONFIG (cr=2 pr=0 pw=0 str=1 time=17 us cost=1 size=17 card=1)'
+STAT #2391349665056 id=2 cnt=1 pid=1 pos=1 obj=76335 op='INDEX UNIQUE SCAN PK_APP_CONFIG (cr=1 pr=0 pw=0 str=1 time=7 us cost=0 size=0 card=1)'
+CLOSE #2391349665056:c=1,e=1,dep=1,type=3,tim=305125624161
+BINDS #2391349665056:
+
+ Bind#0
+  oacdty=01 mxl=128(40) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1206001 frm=01 csi=873 siz=128 off=0
+  kxsbbbfp=c7865b38  bln=128  avl=09  flg=05
+  value="TEST_DATE"
+EXEC #2391349665056:c=88,e=88,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=3817877212,tim=305125624315
+FETCH #2391349665056:c=7,e=7,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=1,plh=3817877212,tim=305125624343
+CLOSE #2391349665056:c=0,e=0,dep=1,type=3,tim=305125624370
+=====================
+PARSING IN CURSOR #2391349288344 len=55 dep=1 uid=108 oct=3 lid=108 tim=305125624429 hv=2522129607 ad='7fff2428ba78' sqlid='byc5kwqb59967'
+SELECT COUNT(*) FROM HOLIDAYS WHERE HOLIDAY_DATE = :B1 
+END OF STMT
+PARSE #2391349288344:c=24,e=23,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=331792013,tim=305125624428
+BINDS #2391349288344:
+
+ Bind#0
+  oacdty=12 mxl=07(07) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=13 fl2=206001 frm=00 csi=00 siz=8 off=0
+  kxsbbbfp=c78d3828  bln=07  avl=07  flg=09
+  value="12/5/2026 0:0:0"
+EXEC #2391349288344:c=80,e=80,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=331792013,tim=305125624567
+FETCH #2391349288344:c=10,e=10,p=0,cr=1,cu=0,mis=0,r=1,dep=1,og=1,plh=331792013,tim=305125624593
+STAT #2391349288344 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=1 pr=0 pw=0 str=1 time=15 us)'
+STAT #2391349288344 id=2 cnt=0 pid=1 pos=1 obj=76497 op='INDEX UNIQUE SCAN UQ_HOLIDAYS_DATE (cr=1 pr=0 pw=0 str=1 time=6 us cost=1 size=9 card=1)'
+CLOSE #2391349288344:c=1,e=1,dep=1,type=3,tim=305125624697
+WAIT #2391345388192: nam='Disk file operations I/O' ela= 901 FileOperation=2 fileno=30 filetype=2 obj#=76184 tim=305125625743
+WAIT #2391345388192: nam='db file sequential read' ela= 277 file#=30 block#=163 blocks=1 obj#=76184 tim=305125626095
+=====================
+PARSING IN CURSOR #2391349208904 len=129 dep=1 uid=0 oct=6 lid=0 tim=305125626384 hv=2635489469 ad='7fff423a8f20' sqlid='4m7m0t6fjcs5x'
+update seq$ set increment$=:2,minvalue=:3,maxvalue=:4,cycle#=:5,order$=:6,cache=:7,highwater=:8,audit$=:9,flags=:10 where obj#=:1
+END OF STMT
+PARSE #2391349208904:c=67,e=67,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1935744642,tim=305125626383
+BINDS #2391349208904:
+
+ Bind#0
+  oacdty=02 mxl=22(02) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bb7  bln=22  avl=02  flg=09
+  value=1
+ Bind#1
+  oacdty=02 mxl=22(02) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bc9  bln=22  avl=02  flg=09
+  value=1
+ Bind#2
+  oacdty=02 mxl=22(15) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bdb  bln=22  avl=15  flg=09
+  value=9999999999999999999999999999
+ Bind#3
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=48 off=0
+  kxsbbbfp=c72616e0  bln=22  avl=01  flg=05
+  value=0
+ Bind#4
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=0 off=24
+  kxsbbbfp=c72616f8  bln=22  avl=01  flg=01
+  value=0
+ Bind#5
+  oacdty=02 mxl=22(02) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bed  bln=22  avl=02  flg=09
+  value=20
+ Bind#6
+  oacdty=02 mxl=22(04) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bff  bln=22  avl=04  flg=09
+  value=32961
+ Bind#7
+  oacdty=01 mxl=32(32) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=01 csi=873 siz=32 off=0
+  kxsbbbfp=3f294c11  bln=32  avl=32  flg=09
+  value="--------------------------------"
+ Bind#8
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=48 off=0
+  kxsbbbfp=c7261690  bln=22  avl=02  flg=05
+  value=40
+ Bind#9
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=0 off=24
+  kxsbbbfp=c72616a8  bln=22  avl=04  flg=01
+  value=76173
+EXEC #2391349208904:c=669,e=669,p=0,cr=1,cu=2,mis=0,r=1,dep=1,og=4,plh=1935744642,tim=305125627141
+STAT #2391349208904 id=1 cnt=0 pid=0 pos=1 obj=100 op='UPDATE  SEQ$ (cr=1 pr=0 pw=0 str=1 time=136 us)'
+STAT #2391349208904 id=2 cnt=1 pid=1 pos=1 obj=105 op='INDEX UNIQUE SCAN I_SEQ1 (cr=1 pr=0 pw=0 str=1 time=12 us cost=0 size=70 card=1)'
+CLOSE #2391349208904:c=1,e=1,dep=1,type=3,tim=305125627318
+BINDS #2391349208904:
+
+ Bind#0
+  oacdty=02 mxl=22(02) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bb7  bln=22  avl=02  flg=09
+  value=1
+ Bind#1
+  oacdty=02 mxl=22(02) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bc9  bln=22  avl=02  flg=09
+  value=1
+ Bind#2
+  oacdty=02 mxl=22(15) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bdb  bln=22  avl=15  flg=09
+  value=9999999999999999999999999999
+ Bind#3
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=48 off=0
+  kxsbbbfp=c72616e0  bln=22  avl=01  flg=05
+  value=0
+ Bind#4
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=0 off=24
+  kxsbbbfp=c72616f8  bln=22  avl=01  flg=01
+  value=0
+ Bind#5
+  oacdty=02 mxl=22(02) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bed  bln=22  avl=02  flg=09
+  value=20
+ Bind#6
+  oacdty=02 mxl=22(04) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bff  bln=22  avl=04  flg=09
+  value=32981
+ Bind#7
+  oacdty=01 mxl=32(32) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=01 csi=873 siz=32 off=0
+  kxsbbbfp=3f294c11  bln=32  avl=32  flg=09
+  value="--------------------------------"
+ Bind#8
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=48 off=0
+  kxsbbbfp=c7261690  bln=22  avl=02  flg=05
+  value=40
+ Bind#9
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=0 off=24
+  kxsbbbfp=c72616a8  bln=22  avl=04  flg=01
+  value=76173
+EXEC #2391349208904:c=542,e=542,p=0,cr=1,cu=2,mis=0,r=1,dep=1,og=4,plh=1935744642,tim=305125628067
+CLOSE #2391349208904:c=0,e=1,dep=1,type=3,tim=305125628119
+BINDS #2391349208904:
+
+ Bind#0
+  oacdty=02 mxl=22(02) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bb7  bln=22  avl=02  flg=09
+  value=1
+ Bind#1
+  oacdty=02 mxl=22(02) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bc9  bln=22  avl=02  flg=09
+  value=1
+ Bind#2
+  oacdty=02 mxl=22(15) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bdb  bln=22  avl=15  flg=09
+  value=9999999999999999999999999999
+ Bind#3
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=48 off=0
+  kxsbbbfp=c72616e0  bln=22  avl=01  flg=05
+  value=0
+ Bind#4
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=0 off=24
+  kxsbbbfp=c72616f8  bln=22  avl=01  flg=01
+  value=0
+ Bind#5
+  oacdty=02 mxl=22(02) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bed  bln=22  avl=02  flg=09
+  value=20
+ Bind#6
+  oacdty=02 mxl=22(04) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=3f294bff  bln=22  avl=04  flg=09
+  value=33001
+ Bind#7
+  oacdty=01 mxl=32(32) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=01 csi=873 siz=32 off=0
+  kxsbbbfp=3f294c11  bln=32  avl=32  flg=09
+  value="--------------------------------"
+ Bind#8
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=48 off=0
+  kxsbbbfp=c7261690  bln=22  avl=02  flg=05
+  value=40
+ Bind#9
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=0 off=24
+  kxsbbbfp=c72616a8  bln=22  avl=04  flg=01
+  value=76173
+EXEC #2391349208904:c=751,e=751,p=0,cr=1,cu=2,mis=0,r=1,dep=1,og=4,plh=1935744642,tim=305125629062
+CLOSE #2391349208904:c=1,e=1,dep=1,type=3,tim=305125629110
+WAIT #2391345388192: nam='Disk file operations I/O' ela= 966 FileOperation=2 fileno=29 filetype=2 obj#=76172 tim=305125630273
+WAIT #2391345388192: nam='db file sequential read' ela= 416 file#=29 block#=482 blocks=1 obj#=76172 tim=305125630768
+WAIT #2391345388192: nam='Disk file operations I/O' ela= 13178 FileOperation=2 fileno=28 filetype=2 obj#=76172 tim=305125644596
+=====================
+PARSING IN CURSOR #2391346988984 len=164 dep=1 uid=108 oct=2 lid=108 tim=305125645559 hv=2605066084 ad='7fff31f09b00' sqlid='9ts49kqdnc9v4'
+INSERT INTO AUDIT_LOG (DB_USER, ACTION, TABLE_NAME, OUTCOME, DETAILS) VALUES (SYS_CONTEXT('USERENV', 'SESSION_USER'), :B4 , UPPER(:B3 ), :B2 , SUBSTR(:B1 , 1, 200))
+END OF STMT
+PARSE #2391346988984:c=0,e=61,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=1682491042,tim=305125645558
+BINDS #2391346988984:
+
+ Bind#0
+  oacdty=01 mxl=32(10) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=13 fl2=206001 frm=01 csi=873 siz=32 off=0
+  kxsbbbfp=c78d3050  bln=32  avl=06  flg=09
+  value="INSERT"
+ Bind#1
+  oacdty=01 mxl=128(48) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=13 fl2=206001 frm=01 csi=873 siz=128 off=0
+  kxsbbbfp=3bc975b8  bln=128  avl=12  flg=09
+  value="SESSION_LOAD"
+ Bind#2
+  oacdty=01 mxl=32(28) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=13 fl2=206001 frm=01 csi=873 siz=32 off=0
+  kxsbbbfp=3bc975c8  bln=32  avl=07  flg=09
+  value="ALLOWED"
+ Bind#3
+  oacdty=01 mxl=128(36) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=13 fl2=206001 frm=01 csi=873 siz=128 off=0
+  kxsbbbfp=c78c0cb0  bln=128  avl=36  flg=09
+  value="Passed the rule; 50 row(s) processed"
+EXEC #2391346988984:c=0,e=597,p=0,cr=1,cu=9,mis=0,r=1,dep=1,og=1,plh=1682491042,tim=305125646363
+STAT #2391346988984 id=1 cnt=0 pid=0 pos=1 obj=76181 op='LOAD TABLE CONVENTIONAL  AUDIT_LOG (cr=1 pr=0 pw=0 str=1 time=264 us)'
+STAT #2391346988984 id=2 cnt=1 pid=1 pos=1 obj=76182 op='SEQUENCE  ISEQ$$_76181 (cr=0 pr=0 pw=0 str=1 time=38 us)'
+CLOSE #2391346988984:c=0,e=1,dep=1,type=3,tim=305125646520
+=====================
+PARSING IN CURSOR #2391344915544 len=6 dep=1 uid=108 oct=44 lid=108 tim=305125646568 hv=255718823 ad='0' sqlid='8ggw94h7mvxd7'
+COMMIT
+END OF STMT
+PARSE #2391344915544:c=0,e=7,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=0,plh=0,tim=305125646568
+XCTEND rlbk=0, rd_only=0, tim=305125646683
+EXEC #2391344915544:c=0,e=113,p=0,cr=0,cu=1,mis=0,r=0,dep=1,og=0,plh=0,tim=305125646786
+CLOSE #2391344915544:c=0,e=1,dep=1,type=3,tim=305125646809
+EXEC #2391345388192:c=16442,e=26598,p=4,cr=54,cu=135,mis=0,r=50,dep=0,og=1,plh=1103371081,tim=305125646845
+STAT #2391345388192 id=1 cnt=0 pid=0 pos=1 obj=76172 op='LOAD TABLE CONVENTIONAL  SESSION_LOAD (cr=54 pr=4 pw=0 str=1 time=26480 us)'
+STAT #2391345388192 id=2 cnt=50 pid=1 pos=1 obj=76173 op='SEQUENCE  ISEQ$$_76172 (cr=4 pr=1 pw=0 str=1 time=3149 us)'
+STAT #2391345388192 id=3 cnt=50 pid=2 pos=1 obj=0 op='MERGE JOIN CARTESIAN (cr=1 pr=1 pw=0 str=1 time=1521 us cost=3 size=130 card=5)'
+STAT #2391345388192 id=4 cnt=10 pid=3 pos=1 obj=0 op='VIEW  (cr=0 pr=0 pw=0 str=1 time=55 us cost=2 size=13 card=1)'
+STAT #2391345388192 id=5 cnt=10 pid=4 pos=1 obj=0 op='CONNECT BY WITHOUT FILTERING (cr=0 pr=0 pw=0 str=1 time=53 us)'
+STAT #2391345388192 id=6 cnt=1 pid=5 pos=1 obj=0 op='FAST DUAL  (cr=0 pr=0 pw=0 str=1 time=0 us cost=2 size=0 card=1)'
+STAT #2391345388192 id=7 cnt=50 pid=3 pos=2 obj=0 op='BUFFER SORT (cr=1 pr=1 pw=0 str=10 time=1459 us cost=3 size=65 card=5)'
+STAT #2391345388192 id=8 cnt=5 pid=7 pos=1 obj=0 op='VIEW  (cr=1 pr=1 pw=0 str=1 time=1431 us cost=1 size=65 card=5)'
+STAT #2391345388192 id=9 cnt=5 pid=8 pos=1 obj=0 op='VIEW  (cr=1 pr=1 pw=0 str=1 time=1428 us cost=1 size=195 card=5)'
+STAT #2391345388192 id=10 cnt=5 pid=9 pos=1 obj=0 op='WINDOW BUFFER PUSHED RANK (cr=1 pr=1 pw=0 str=1 time=1419 us cost=1 size=15 card=5)'
+STAT #2391345388192 id=11 cnt=50 pid=10 pos=1 obj=76184 op='INDEX FULL SCAN PK_PLAYER (cr=1 pr=1 pw=0 str=1 time=1372 us cost=1 size=15 card=5)'
+WAIT #2391345388192: nam='SQL*Net message to client' ela= 8 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=305125648354
+WAIT #2391345388192: nam='SQL*Net message from client' ela= 6513 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=305125654944
+CLOSE #2391345388192:c=0,e=60,dep=0,type=1,tim=305125655199
+=====================
+PARSING IN CURSOR #2391346825424 len=55 dep=0 uid=108 oct=42 lid=108 tim=305125655316 hv=738492979 ad='0' sqlid='959zc6wq090jm'
+ALTER SESSION SET events '10046 trace name context off'
+END OF STMT
+PARSE #2391346825424:c=0,e=25,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=305125655315
+EXEC #2391346825424:c=0,e=524,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=305125655997
