@@ -22,7 +22,8 @@
 --   ANALYST_USER   : role PG_ANALYST_ROLE. SELECT only (tables and views) and the
 --                    search procedure.
 --   INTRUDER_USER  : may only log in. Used to prove that a user without privileges is blocked.
--- The passwords below are for this LOCAL demonstration database only.
+-- Passwords: the script asks for them (substitution variables &&coach_password,
+-- &&analyst_password, &&intruder_password). No password is stored in the repository.
 
 -- Clean start (the script can be run again) ------------------------------
 BEGIN
@@ -63,9 +64,9 @@ GRANT EXECUTE ON fn_day_status             TO pg_coach_role;
 GRANT EXECUTE ON sp_search_players         TO pg_coach_role, pg_analyst_role;
 
 -- Users -------------------------------------------------------------------
-CREATE USER coach_user    IDENTIFIED BY "Pitch#Coach2026";
-CREATE USER analyst_user  IDENTIFIED BY "Pitch#Analyst2026";
-CREATE USER intruder_user IDENTIFIED BY "Pitch#Intruder2026";
+CREATE USER coach_user    IDENTIFIED BY "&&coach_password";
+CREATE USER analyst_user  IDENTIFIED BY "&&analyst_password";
+CREATE USER intruder_user IDENTIFIED BY "&&intruder_password";
 GRANT CREATE SESSION TO coach_user, analyst_user, intruder_user;
 GRANT pg_coach_role   TO coach_user;
 GRANT pg_analyst_role TO analyst_user;

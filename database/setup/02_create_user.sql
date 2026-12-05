@@ -9,8 +9,8 @@
 --            verify it.
 -- Run as   : CEDRICK_ADMIN (or SYS AS SYSDBA); the script switches
 --            into the PDB itself.
--- Note     : The account cedrick_admin (password = first name, lab-only
---            convention) was created by the ADMIN USER clause of
+-- Note     : The account cedrick_admin (password chosen by the owner, never
+--            stored in the repository) was created by the ADMIN USER clause of
 --            01_create_pdb.sql. Oracle gave it only PDB_DBA, so the full
 --            DBA role is granted here. Its default / temporary
 --            tablespaces and quotas are set in 03_tablespaces.sql, once

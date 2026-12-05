@@ -7,11 +7,13 @@
 -- Course   : INSY 8311 Database Development with PL/SQL (AUCA)
 -- Purpose  : Create the project pluggable database and open it.
 -- Run as   : SYS AS SYSDBA, connected to the CDB root (CDB$ROOT).
+-- Password : the script asks for the admin password (substitution variable
+--            &&admin_password). It is never stored in this file.
 -- =====================================================================
 
 -- 1. Create the PDB from the seed, with its own admin user (DBA role).
 CREATE PLUGGABLE DATABASE c_29740_cedrick_pitchguard_db
-  ADMIN USER cedrick_admin IDENTIFIED BY cedrick
+  ADMIN USER cedrick_admin IDENTIFIED BY "&&admin_password"
   ROLES = (DBA)
   FILE_NAME_CONVERT = (
     'C:\APP\SHEMA\PRODUCT\21C\ORADATA\XE\PDBSEED\',
