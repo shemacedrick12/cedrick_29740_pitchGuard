@@ -5,7 +5,7 @@ Everything runs live on my own PDB `c_29740_cedrick_pitchguard_db`. No passwords
 ## Before the exam (10 minutes)
 1. Start Oracle listener and the PDB (`ALTER PLUGGABLE DATABASE c_29740_cedrick_pitchguard_db OPEN;` if needed).
 2. As CEDRICK_ADMIN on an open day run `innovation/reset_demo.sql` (clears demo alerts).
-3. `cd innovation`, then `streamlit run app.py`; log in as `coach_user` in the sidebar (password typed, never saved).
+3. Double-click innovation/start_dashboard.bat (or run streamlit run app.py); log in as coach_user in the sidebar
 4. Open SQL Developer (PITCHGUARD_ADMIN) with the PDB name visible.
 
 ## Demo order (about 8 minutes)
