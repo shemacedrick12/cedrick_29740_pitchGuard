@@ -111,7 +111,7 @@ Tool and versions, connection steps, safety design, demo order and screenshots: 
 ## 9. Data pipeline, challenges and future work
 
 ![Data pipeline](docs/pipeline/data_pipeline.png)
-https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshemacedrick12%2Fcedrick_29740_pitchGuard%2Fmain%2Fdocs%2Fpipeline%2Fdata_pipeline.drawio
+
 Raw SoccerMon files (data/raw) are checked and normalised (Phase II), loaded into an Oracle PDB through staging and cleaning (Phases III and IV), processed by functions, procedures and a package (Phase V), protected by triggers, an audit log and roles (Phase VI), and finally shown in the dashboard that reads views and calls procedures (Phase VII).
 
 ### Challenges and how I solved them
